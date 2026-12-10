@@ -1,0 +1,53 @@
+# Líneas de diálogo del piloto, en orden. Cada línea se genera con la voz
+# oficial del personaje (ver biblia/voces.yaml) y se coloca en su plano.
+#
+#   id        identificador estable: el archivo será voces/lineas/<id>.wav
+#   plano     número de plano de planos.csv donde suena
+#   voz       id de la voz en biblia/voces.yaml
+#   texto     lo que se dice (sin acotaciones)
+#   nota      acotación de actuación; sube la intensidad (exageración)
+#             en los motores que la admiten
+
+lineas:
+  - {id: L001, plano: 2,  voz: drizzt_adulto, texto: "Bajo los reinos de la luz hay otro mundo. Mi pueblo lo gobierna con una sola ley: subir. Y aquí solo se sube por encima de alguien."}
+  - {id: L002, plano: 4,  voz: drizzt_adulto, texto: "Mi historia empieza la noche en que nací. La noche en que mi familia subió un peldaño."}
+  - {id: L003, plano: 9,  voz: dinin, texto: "Quieto. Aquí me esperas."}
+  - {id: L004, plano: 13, voz: dinin, texto: "Medianoche. Algunos no verán encenderse el reloj.", nota: "sonriendo, para sí"}
+  - {id: L005, plano: 14, voz: sin_rostro, texto: "¿Alumno o maestro?"}
+  - {id: L006, plano: 14, voz: dinin, texto: "Solo un maestro camina por aquí con Narbondel a oscuras."}
+  - {id: L007, plano: 15, voz: sin_rostro, texto: "¿Traes mi pago?", nota: "susurro, lenguaje de signos"}
+  - {id: L008, plano: 16, voz: dinin, texto: "¿Dudas de la palabra de la matrona Malicia?", nota: "susurro, lenguaje de signos"}
+  - {id: L009, plano: 17, voz: sin_rostro, texto: "Perdón, segundo hijo.", nota: "susurro"}
+  - {id: L010, plano: 18, voz: dinin, texto: "Tendrás tu poción cuando Alton DeVir esté muerto. Pero espera al amanecer. Quiero que sepa que su casa ha caído antes de morir.", nota: "una idea cruel a mitad de frase"}
+  - {id: L011, plano: 20, voz: rizzen, texto: "Esperemos a Dinin. Él dirá si es el momento."}
+  - {id: L012, plano: 20, voz: briza, texto: "Atacaremos antes de que Narbondel brille, digas lo que digas."}
+  - {id: L013, plano: 21, voz: malicia, texto: "El niño nace esta noche. Atacamos con o sin noticias."}
+  - {id: L014, plano: 22, voz: briza, texto: "Será varón. El tercer hijo vivo.", nota: "con desprecio"}
+  - {id: L015, plano: 22, voz: zaknafein, texto: "Y se lo daremos a Lloth."}
+  - {id: L016, plano: 23, voz: rizzen, texto: "Matrona, el parto podría distraerte en pleno hechizo..."}
+  - {id: L017, plano: 24, voz: malicia, texto: "Tú ocupa la batalla. Lo importante déjalo a las mujeres."}
+  - {id: L018, plano: 26, voz: dinin, texto: "Los DeVir se esconden tras su cerca. Alton sigue en la Academia. El Sin Rostro hará su parte."}
+  - {id: L019, plano: 26, voz: malicia, texto: "Uníos."}
+  - {id: L020, plano: 27, voz: malicia, texto: "Conocéis vuestro sitio. Empezad.", nota: "tras una contracción"}
+  - {id: L021, plano: 29, voz: briza, texto: "¿Tienes las esferas?"}
+  - {id: L022, plano: 31, voz: briza, texto: "Suerte en la batalla."}
+  - {id: L023, plano: 33, voz: zaknafein, texto: "Suerte. Como si te importara a quién mato.", nota: "para sí, amargo"}
+  - {id: L024, plano: 37, voz: ginafae, texto: "Nos atacan.", nota: "dolor, miedo"}
+  - {id: L025, plano: 44, voz: zaknafein, texto: "Ahora, Malicia. Que no sea tarde.", nota: "susurrando"}
+  - {id: L026, plano: 46, voz: malicia, texto: "¡Abec di'n'a'breg douward!", nota: "gritando en el último empujón"}
+  - {id: L027, plano: 48, voz: zaknafein, texto: "Menuda coz, Malicia.", nota: "riendo"}
+  - {id: L028, plano: 53, voz: nalfein, texto: "Dos pelotones suyos se han pasado a nuestro bando. Ya somos la novena casa."}
+  - {id: L029, plano: 54, voz: dinin, texto: "¡Cuidado!", nota: "fingiendo espanto"}
+  - {id: L030, plano: 55, voz: dinin, texto: "Ahora el primogénito soy yo.", nota: "en un susurro"}
+  - {id: L031, plano: 56, voz: briza, texto: "¡Dale un nombre! Lloth no lo aceptará sin nombre."}
+  - {id: L032, plano: 57, voz: malicia, texto: "Drizzt. Se llama Drizzt.", nota: "exhausta"}
+  - {id: L033, plano: 58, voz: briza, texto: "Reina Araña, te ofrecemos a Drizzt Do'Urden por nuestra..."}
+  - {id: L034, plano: 58, voz: maya, texto: "¡Espera! Nalfein ha muerto. Este ya no es el tercer hijo vivo."}
+  - {id: L035, plano: 59, voz: briza, texto: "Se lo prometimos a Lloth."}
+  - {id: L036, plano: 59, voz: malicia, texto: "Baja la mano. Lloth tiene su muerte y nosotras la victoria. Saludad a vuestro hermano."}
+  - {id: L037, plano: 60, voz: vierna, texto: "Mirad sus ojos."}
+  - {id: L038, plano: 60, voz: malicia, texto: "Lila. En la oscuridad y en la luz. Tú lo criarás."}
+  - {id: L039, plano: 62, voz: zaknafein, texto: "Llevo el nombre de esta casa y no soy uno de ellos. Ojalá tuviera valor para irme... o para plantarles cara.", nota: "en voz baja, cada vez más alta"}
+  - {id: L040, plano: 63, voz: zaknafein, texto: "¡Menzoberranzan! ¿Qué eres?", nota: "gritando a la ciudad"}
+  - {id: L041, plano: 65, voz: alton, texto: "¿Me habéis llamado, maestro?"}
+  - {id: L042, plano: 66, voz: drizzt_adulto, texto: "Así me recibió mi mundo."}

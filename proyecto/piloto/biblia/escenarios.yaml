@@ -1,0 +1,135 @@
+# Escenarios fijos del piloto.
+#
+# Cada escenario se genera UNA vez como "placa" (fondo pintado sin personajes)
+# con su semilla fija. Los planos de establecimiento son movimientos de cámara
+# sobre la placa, y los fotogramas con personajes la reutilizan como base
+# (img2img) para que el lugar no cambie de un plano a otro.
+#
+#   token        descripción fija (inglés)
+#   luz          luz y paleta del lugar
+#   semilla      semilla fija de la placa
+#   formato      tamaño de la placa: panorama (más ancha, para paneos) o plano
+#   infravision  true si el lugar se ve siempre en infravisión
+
+escenarios:
+  tuneles:
+    nombre: Túneles de la Antípoda Oscura
+    token: >-
+      winding underground cave tunnel, wet rock, stalagmites and stalactites
+      like dragon teeth, still black pool
+    luz: "near total darkness, faint violet glow at the far end"
+    semilla: 210101
+    formato: plano
+    infravision: false
+
+  menzoberranzan:
+    nombre: Menzoberranzan
+    token: >-
+      immense underground cavern two miles wide, drow city Menzoberranzan,
+      castles carved into giant stalagmites and stalactites, spider ornaments,
+      central stone pillar
+    luz: "violet, blue and magenta faerie fire outlining the buildings, black cavern ceiling"
+    semilla: 210202
+    formato: panorama
+    infravision: false
+
+  tier_breche:
+    nombre: Tier Breche
+    token: >-
+      high plateau of the drow academy, carved arch guarded by two giant spider
+      statues, behind it a stepped pyramid, a slender minaret wizard tower and a
+      spider-shaped temple
+    luz: "cold blue glow on the statues, violet city lights below"
+    semilla: 210303
+    formato: panorama
+    infravision: false
+
+  narbondel:
+    nombre: Narbondel
+    token: "giant natural stone pillar in the center of the cavern city, used as a clock"
+    luz: "dark and cold at midnight; at dawn a faint red heat glow climbing from its base"
+    semilla: 210404
+    formato: plano
+    infravision: false
+
+  callejon_sorcere:
+    nombre: Callejón junto a Sorcere
+    token: "narrow alley between the curved base of a wizard tower and a carved rock wall"
+    luz: "deep shadows, thin violet rim light"
+    semilla: 210505
+    formato: plano
+    infravision: false
+
+  sala_audiencias:
+    nombre: Sala de audiencias Do'Urden
+    token: >-
+      dark drow audience hall carved in rock, raised stone dais with four
+      spider-backed thrones, bronze double door with spider reliefs
+    luz: "almost no light, faint purple glow from spider sigils"
+    semilla: 210606
+    formato: plano
+    infravision: false
+
+  balcon_mitril:
+    nombre: Balcón de mitril Do'Urden
+    token: >-
+      mithril balcony of a drow castle carved in a stalagmite, delicate silver
+      railing, view of the glowing cavern city below
+    luz: "silver highlights, violet city glow from below"
+    semilla: 210707
+    formato: panorama
+    infravision: false
+
+  casa_devir:
+    nombre: Casa DeVir
+    token: >-
+      drow noble house of five huge hollow stone pillars linked by arched
+      bridges, a hundred gargoyle statues, fence of giant mushrooms
+    luz: "reddish glow in the gargoyles' eyes, dark violet ambient"
+    semilla: 210808
+    formato: panorama
+    infravision: false
+
+  capilla_dourden:
+    nombre: Capilla Do'Urden
+    token: >-
+      lightless drow chapel, idol of a drow woman with a spider face, circle of
+      stone floor runes, double doors carved with spiders, stone birthing chair
+    luz: "no light at all; seen in infravision"
+    semilla: 210909
+    formato: plano
+    infravision: true
+
+  capilla_devir:
+    nombre: Capilla DeVir
+    token: >-
+      lightless drow chapel of a rival house, spider-faced idol, gargoyle
+      carvings, double doors carved with spiders, corridor outside
+    luz: "no light; seen in infravision"
+    semilla: 211010
+    formato: plano
+    infravision: true
+
+  vestibulo_devir:
+    nombre: Vestíbulo de un pilar DeVir
+    token: "round stone vestibule inside a hollow pillar, gargoyle niches, fallen bodies on the floor"
+    luz: "dim red heat traces, dark violet"
+    semilla: 211111
+    formato: plano
+    infravision: false
+
+  claro_setas:
+    nombre: Claro entre setas gigantes
+    token: "clearing of soft moss among giant glowing mushrooms, black cavern ceiling far above"
+    luz: "dim cyan bioluminescence, cold dawn tone"
+    semilla: 211212
+    formato: panorama
+    infravision: false
+
+  torre_sorcere:
+    nombre: Torre de Sorcere
+    token: "spiral stone staircase inside a drow wizard tower, door to a candle-lit chamber"
+    luz: "a few candles, warm painful light for drow eyes"
+    semilla: 211313
+    formato: plano
+    infravision: false

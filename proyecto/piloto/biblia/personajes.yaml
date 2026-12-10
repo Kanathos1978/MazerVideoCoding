@@ -1,0 +1,206 @@
+# Biblia de personajes del piloto "La noche de la casa DeVir".
+#
+# Cada personaje tiene un "token" fijo: la descripción en inglés que se pega,
+# sin cambiar una coma, en todos los prompts donde aparece. Junto con la
+# semilla fija, la hoja de referencia (IP-Adapter) y, si existe, una LoRA
+# propia, es lo que hace que el personaje salga igual en todos los planos.
+#
+# Campos:
+#   nombre       nombre en el guion
+#   token        descripción visual fija (inglés, para el modelo)
+#   paleta       colores de referencia (hex) para revisar cada fotograma
+#   semilla      semilla fija para la hoja de referencia
+#   lora         opcional: archivo .safetensors de una LoRA entrenada del
+#                personaje y su palabra clave; vacío hasta que se entrene
+#   variantes    tokens alternativos para momentos concretos del guion
+#   propuesta    true si el diseño no viene del libro y está por aprobar
+
+estilo:
+  prefijo: >-
+    1990s western TV animation, bold black outlines, flat cel colors,
+    hard shadows, painted dark fantasy background
+  negativo: >-
+    photo, realistic, 3d render, anime, chibi, blurry, lowres, extra fingers,
+    deformed hands, text, watermark, signature
+  infravision: >-
+    infravision heat-vision palette, glowing reds and violets over cold grey,
+    no visible light sources
+  drow_base: >-
+    drow dark elf, obsidian black skin, pointed ears, white hair, glowing red eyes
+
+personajes:
+  malicia:
+    nombre: Matrona Malicia
+    token: >-
+      Matron Malicia Do'Urden, small slender drow woman, long straight white
+      hair, cold regal face, black and purple high priestess gown, silver
+      spider diadem on forehead
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#2B1640", detalle: "#B8B8C8"}
+    semilla: 110101
+    lora: {archivo: "", clave: ""}
+    variantes:
+      embarazada: "heavily pregnant belly under the gown"
+      parto: "heavily pregnant, sweating, sitting on a stone birthing chair"
+    propuesta: true
+
+  briza:
+    nombre: Briza
+    token: >-
+      Briza Do'Urden, very large and broad-shouldered drow woman, wide hips,
+      short spiky white hair, violent scowl, dark red priestess robe over
+      black breastplate, whip of five living snakes always on her belt
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#5A1420", detalle: "#3E6B3A"}
+    semilla: 110202
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: false
+
+  vierna:
+    nombre: Vierna
+    token: >-
+      Vierna Do'Urden, slender petite drow woman, white hair in a single
+      long braid over one shoulder, calm suspicious eyes, black and purple
+      priestess robe
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#2B1640"}
+    semilla: 110303
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: true
+
+  maya:
+    nombre: Maya
+    token: >-
+      Maya Do'Urden, slender petite drow woman, white hair cut in a short
+      straight bob with bangs, eager expression, black and purple priestess robe
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#2B1640"}
+    semilla: 110404
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: true
+
+  zaknafein:
+    nombre: Zaknafein
+    token: >-
+      Zaknafein, tall muscular drow male weapons master, thick wild mane of
+      white hair, sharp jaw, black hooded cloak over dark leather armor,
+      two adamantine swords and a coiled whip
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#16141C", detalle: "#8FA3B8"}
+    semilla: 110505
+    lora: {archivo: "", clave: ""}
+    variantes:
+      escarcha: "covered in magical frost, skin turned pale stone grey"
+    propuesta: false
+
+  dinin:
+    nombre: Dinin
+    token: >-
+      Dinin Do'Urden, lean drow male noble, white hair slicked back in a noble
+      cut, crooked cruel smile, black piwafwi cloak with violet and red stripes,
+      slim sword at hip
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#111015", detalle: "#7A3FA0"}
+    semilla: 110606
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: false
+
+  nalfein:
+    nombre: Nalfein
+    token: >-
+      Nalfein Do'Urden, lean drow male wizard, white hair tied back, serious
+      face resembling his brother Dinin, long dark violet wizard robe with
+      silver runes
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#3A2257", detalle: "#B8B8C8"}
+    semilla: 110707
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: true
+
+  rizzen:
+    nombre: Rizzen
+    token: >-
+      Rizzen Do'Urden, middle-aged drow male warrior, short white hair,
+      downcast submissive eyes, plain black plate armor
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#24232A"}
+    semilla: 110808
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: true
+
+  drizzt_bebe:
+    nombre: Drizzt (bebé)
+    token: >-
+      newborn drow baby, black skin, single tuft of white hair, wide lilac
+      purple eyes following movement
+    paleta: {piel: "#2A2438", pelo: "#F4F4F8", ojos: "#B38BE0"}
+    semilla: 110909
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: false
+
+  sin_rostro:
+    nombre: El Sin Rostro
+    token: >-
+      the Faceless One, drow master wizard in a deep black hood, arms crossed
+      on chest, under the hood a smooth featureless mass of white and green
+      scar tissue instead of a face, long black wizard robe
+    paleta: {cara: "#D9E4C8", sombra: "#7E9A6B", ropa: "#0E0D12"}
+    semilla: 111010
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: false
+
+  ginafae:
+    nombre: Matrona Ginafae
+    token: >-
+      Matron Ginafae DeVir, older drow woman, long white hair with grey streaks,
+      haughty tired face, dark crimson priestess gown with a gargoyle emblem
+      on the chest
+    paleta: {piel: "#2A2438", pelo: "#CFCFD6", ojos: "#D11F2A", ropa: "#4A0E14", detalle: "#8A8A8A"}
+    semilla: 111111
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: true
+
+  alton:
+    nombre: Alton DeVir
+    token: >-
+      Alton DeVir, young drow male student wizard, short white hair, nervous
+      eager face, simple grey student robe with a gargoyle pin
+    paleta: {piel: "#2A2438", pelo: "#ECEAF2", ojos: "#D11F2A", ropa: "#5C5A66"}
+    semilla: 111212
+    lora: {archivo: "", clave: ""}
+    variantes: {}
+    propuesta: true
+
+# Extras y criaturas: no llevan hoja de voz, pero sí token fijo.
+extras:
+  lagarto:
+    nombre: Lagarto de monta
+    token: >-
+      giant cave lizard mount with sticky padded feet, saddle and reins
+    semilla: 120101
+  arana_gigante:
+    nombre: Araña gigante
+    token: "giant black cave spider, eight glowing red eyes"
+    semilla: 120202
+  elemental_aire:
+    nombre: Elemental de aire
+    token: "yellowish living air current, swirling translucent wind spirit"
+    semilla: 120303
+  soldados_drow:
+    nombre: Soldados drows
+    token: >-
+      drow soldiers in black chain armor and piwafwi cloaks, hand crossbows
+    semilla: 120404
+  sacerdotisas_devir:
+    nombre: Sacerdotisas DeVir
+    token: "drow priestesses in dark crimson robes with gargoyle emblems"
+    semilla: 120505
+  goblins:
+    nombre: Esclavos goblins
+    token: "ragged goblin slaves with crude swords and iron collars"
+    semilla: 120606
+  muertos:
+    nombre: Muertos reanimados
+    token: "shambling reanimated drow corpses walking in a line"
+    semilla: 120707

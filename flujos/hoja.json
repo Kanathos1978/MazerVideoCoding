@@ -1,0 +1,142 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "Illustrious-XL-v1.0.safetensors"
+  },
+  "_meta": {
+   "title": "IN_MODELO"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "lora_name": "estilo_animacion_90s.safetensors",
+   "strength_model": 0.8,
+   "strength_clip": 0.8
+  },
+  "_meta": {
+   "title": "IN_LORA_ESTILO"
+  }
+ },
+ "3": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "clip": [
+    "2",
+    1
+   ],
+   "lora_name": "estilo_animacion_90s.safetensors",
+   "strength_model": 0.0,
+   "strength_clip": 0.0
+  },
+  "_meta": {
+   "title": "IN_LORA_PJ"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": ""
+  },
+  "_meta": {
+   "title": "IN_POSITIVO"
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": ""
+  },
+  "_meta": {
+   "title": "IN_NEGATIVO"
+  }
+ },
+ "6": {
+  "class_type": "EmptyLatentImage",
+  "inputs": {
+   "width": 1536,
+   "height": 1024,
+   "batch_size": 1
+  },
+  "_meta": {
+   "title": "IN_LATENTE"
+  }
+ },
+ "7": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "seed": 0,
+   "steps": 28,
+   "cfg": 6.0,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "positive": [
+    "4",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "6",
+    0
+   ],
+   "denoise": 1.0
+  },
+  "_meta": {
+   "title": "IN_SEED"
+  }
+ },
+ "8": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "7",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "9": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "mazer/hoja"
+  },
+  "_meta": {
+   "title": "OUT"
+  }
+ }
+}

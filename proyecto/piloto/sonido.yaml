@@ -1,0 +1,23 @@
+# Música y ambiente por escena.
+#
+#   musica      archivo en musica/ (descárgalo de Incompetech y ponle este
+#               nombre); el tema es la propuesta del doc
+#   volumen_db  volumen de la música en la mezcla del animatic
+#   ambiente    prompt de MMAudio (texto a audio) para la cama de ambiente
+#               de toda la escena; vacío = sin ambiente
+#   silencio    true: los planos de esa escena con "sfx" vacío no llevan
+#               efectos (silencio mágico de los drows)
+#
+# Créditos de música (licencia CC BY): Kevin MacLeod (incompetech.com),
+# Licensed under Creative Commons: By Attribution 4.0.
+
+escenas:
+  1: {musica: ossuary_1_a_beginning.mp3, tema: "Ossuary 1 - A Beginning", volumen_db: -14, ambiente: "huge underground cave ambience, distant dripping water, low wind"}
+  2: {musica: ossuary_1_a_beginning.mp3, tema: "Ossuary 1 - A Beginning (más tenso)", volumen_db: -12, ambiente: "underground tunnel ambience, distant magical humming"}
+  3: {musica: darkest_child.mp3, tema: "Darkest Child", volumen_db: -22, ambiente: "quiet narrow stone alley at night, faint whispers"}
+  4: {musica: unseen_horrors.mp3, tema: "Unseen Horrors", volumen_db: -16, ambiente: "large dark stone hall room tone, faint low hum"}
+  5: {musica: unseen_horrors.mp3, tema: "Unseen Horrors (sube)", volumen_db: -12, ambiente: "high balcony over a vast cavern, wind"}
+  6: {musica: five_armies.mp3, tema: "Five Armies", volumen_db: -8, ambiente: "", silencio: true}
+  7: {musica: clash_defiant.mp3, tema: "Clash Defiant", volumen_db: -10, ambiente: "dark stone chapel, distant chanting"}
+  8: {musica: "", tema: "Corte seco a casi silencio; después, nota sostenida", volumen_db: -20, ambiente: "very quiet stone room tone"}
+  9: {musica: lightless_dawn.mp3, tema: "Lightless Dawn", volumen_db: -14, ambiente: "vast cavern at dawn, soft echo, faint distant city"}

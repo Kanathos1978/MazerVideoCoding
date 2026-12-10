@@ -1,0 +1,126 @@
+# Reparto de voces sintéticas.
+#
+# Paso 1, casting (una sola vez): Qwen3-TTS VoiceDesign crea la voz a partir
+# de "descripcion" leyendo "frase_casting". Se generan varias tomas; eliges
+# una y queda guardada como voces/<id>.wav. Esa toma es la voz oficial.
+#
+# Paso 2, cada frase del guion: Qwen3-TTS Base clona la voz oficial a partir
+# de esa toma y su transcripción (frase_casting). Así la voz es la misma en
+# todo el piloto y en los episodios siguientes.
+#
+#   descripcion   instrucción para VoiceDesign (inglés: el modelo la entiende mejor)
+#   frase_casting frase en español que lee en el casting; también es la
+#                 transcripción de referencia para clonar
+#   tratamiento   efecto de postproducción: ninguno | susurro | eco | radio
+#   semilla       semilla del casting
+
+idioma: Spanish
+
+voces:
+  drizzt_adulto:
+    nombre: Drizzt (V. O.)
+    descripcion: >-
+      Adult male narrator, warm low baritone, calm and melancholic, speaks
+      slowly with soft pauses, Castilian Spanish accent
+    frase_casting: "Bajo los reinos de la luz hay otro mundo, y yo nací en él."
+    tratamiento: eco
+    semilla: 310101
+
+  malicia:
+    nombre: Matrona Malicia
+    descripcion: >-
+      Mature woman, low controlled alto voice, cold, regal and commanding,
+      never raises her voice except in pain, Castilian Spanish accent
+    frase_casting: "Conocéis vuestro sitio. Nadie habla en esta sala sin mi permiso."
+    tratamiento: ninguno
+    semilla: 310202
+
+  briza:
+    nombre: Briza
+    descripcion: >-
+      Young woman with a strong, rough and loud voice, aggressive and
+      contemptuous, speaks fast with harsh consonants, Castilian Spanish accent
+    frase_casting: "Atacaremos cuando yo lo diga, y nadie va a detenerme."
+    tratamiento: ninguno
+    semilla: 310303
+
+  vierna:
+    nombre: Vierna
+    descripcion: >-
+      Young woman, soft clear mezzo voice, quiet and observant, slightly
+      suspicious tone, Castilian Spanish accent
+    frase_casting: "Mirad bien. Hay cosas que solo se ven cuando nadie habla."
+    tratamiento: ninguno
+    semilla: 310404
+
+  maya:
+    nombre: Maya
+    descripcion: >-
+      Young woman, bright higher-pitched voice, quick and eager, a little
+      breathless, Castilian Spanish accent
+    frase_casting: "¡Esperad! Escuchadme un momento, esto lo cambia todo."
+    tratamiento: ninguno
+    semilla: 310505
+
+  zaknafein:
+    nombre: Zaknafein
+    descripcion: >-
+      Middle-aged man, deep rough baritone, weary and sardonic, dry humor,
+      relaxed pace, Castilian Spanish accent
+    frase_casting: "Llevo toda la vida en esta casa y todavía no sé qué hago aquí."
+    tratamiento: ninguno
+    semilla: 310606
+
+  dinin:
+    nombre: Dinin
+    descripcion: >-
+      Young man, smooth light tenor, silky and arrogant, cruel amusement in
+      his voice, Castilian Spanish accent
+    frase_casting: "Algunos no verán encenderse el reloj, y no seré yo quien los llore."
+    tratamiento: ninguno
+    semilla: 310707
+
+  nalfein:
+    nombre: Nalfein
+    descripcion: >-
+      Young man, measured serious baritone, precise diction, proud, Castilian
+      Spanish accent
+    frase_casting: "Las cuentas están claras: hoy subimos un peldaño más."
+    tratamiento: ninguno
+    semilla: 310808
+
+  rizzen:
+    nombre: Rizzen
+    descripcion: >-
+      Middle-aged man, hesitant soft baritone, submissive and cautious, speaks
+      as if afraid to interrupt, Castilian Spanish accent
+    frase_casting: "Si me permitís, matrona, quizá convendría esperar un poco."
+    tratamiento: ninguno
+    semilla: 310909
+
+  sin_rostro:
+    nombre: El Sin Rostro
+    descripcion: >-
+      Old man, thin dry raspy whisper, slow and servile, unsettling, Castilian
+      Spanish accent
+    frase_casting: "La magia siempre cobra su precio, segundo hijo."
+    tratamiento: susurro
+    semilla: 311010
+
+  ginafae:
+    nombre: Matrona Ginafae
+    descripcion: >-
+      Older woman, deep authoritative voice with a tremor of fear, Castilian
+      Spanish accent
+    frase_casting: "Mi casa ha servido a la Reina Araña durante siglos."
+    tratamiento: ninguno
+    semilla: 311111
+
+  alton:
+    nombre: Alton DeVir
+    descripcion: >-
+      Young man, light nervous tenor, polite and eager to please, Castilian
+      Spanish accent
+    frase_casting: "Ya casi termino mis estudios, maestro. Solo me falta una prueba."
+    tratamiento: ninguno
+    semilla: 311212

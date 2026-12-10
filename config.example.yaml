@@ -1,0 +1,18 @@
+# Copia este archivo como config.yaml y ajústalo a tu PC.
+
+# Dirección de ComfyUI (la que ves en el navegador al abrirlo).
+comfyui: http://127.0.0.1:8188
+
+# Prefijo de los archivos de cada plano: EP01_P034_v2.mp4
+episodio: EP01
+
+# Carpeta con los flujos de ComfyUI en formato API. Si exportas los tuyos,
+# conserva los títulos IN_* de los nodos (ver README).
+flujos: flujos
+
+# MMAudio para efectos y ambientes: clon de https://github.com/hkchengrex/MMAudio
+mmaudio:
+  carpeta: C:/IA/MMAudio
+  python: C:/IA/MMAudio/venv/Scripts/python.exe
+  variante: large_44k_v2
+  extra: []

@@ -1,0 +1,249 @@
+{
+ "1": {
+  "class_type": "CheckpointLoaderSimple",
+  "inputs": {
+   "ckpt_name": "Illustrious-XL-v1.0.safetensors"
+  },
+  "_meta": {
+   "title": "IN_MODELO"
+  }
+ },
+ "2": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "clip": [
+    "1",
+    1
+   ],
+   "lora_name": "estilo_animacion_90s.safetensors",
+   "strength_model": 0.8,
+   "strength_clip": 0.8
+  },
+  "_meta": {
+   "title": "IN_LORA_ESTILO"
+  }
+ },
+ "3": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "clip": [
+    "2",
+    1
+   ],
+   "lora_name": "estilo_animacion_90s.safetensors",
+   "strength_model": 0.0,
+   "strength_clip": 0.0
+  },
+  "_meta": {
+   "title": "IN_LORA_PJ"
+  }
+ },
+ "4": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": ""
+  },
+  "_meta": {
+   "title": "IN_POSITIVO"
+  }
+ },
+ "5": {
+  "class_type": "CLIPTextEncode",
+  "inputs": {
+   "clip": [
+    "3",
+    1
+   ],
+   "text": ""
+  },
+  "_meta": {
+   "title": "IN_NEGATIVO"
+  }
+ },
+ "10": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "placa.png"
+  },
+  "_meta": {
+   "title": "IN_FONDO"
+  }
+ },
+ "11": {
+  "class_type": "ImageScale",
+  "inputs": {
+   "image": [
+    "10",
+    0
+   ],
+   "upscale_method": "lanczos",
+   "width": 1344,
+   "height": 768,
+   "crop": "center"
+  },
+  "_meta": {
+   "title": "IN_TAMANO"
+  }
+ },
+ "12": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "11",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "13": {
+  "class_type": "IPAdapterUnifiedLoader",
+  "inputs": {
+   "model": [
+    "3",
+    0
+   ],
+   "preset": "PLUS (high strength)"
+  }
+ },
+ "14": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "ref1.png"
+  },
+  "_meta": {
+   "title": "IN_REF_1"
+  }
+ },
+ "15": {
+  "class_type": "IPAdapterAdvanced",
+  "inputs": {
+   "model": [
+    "13",
+    0
+   ],
+   "ipadapter": [
+    "13",
+    1
+   ],
+   "image": [
+    "14",
+    0
+   ],
+   "weight": 0.7,
+   "weight_type": "linear",
+   "combine_embeds": "concat",
+   "start_at": 0.0,
+   "end_at": 1.0,
+   "embeds_scaling": "V only"
+  },
+  "_meta": {
+   "title": "IN_IPA_1"
+  }
+ },
+ "16": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "ref2.png"
+  },
+  "_meta": {
+   "title": "IN_REF_2"
+  }
+ },
+ "17": {
+  "class_type": "IPAdapterAdvanced",
+  "inputs": {
+   "model": [
+    "15",
+    0
+   ],
+   "ipadapter": [
+    "13",
+    1
+   ],
+   "image": [
+    "16",
+    0
+   ],
+   "weight": 0.5,
+   "weight_type": "linear",
+   "combine_embeds": "concat",
+   "start_at": 0.0,
+   "end_at": 1.0,
+   "embeds_scaling": "V only"
+  },
+  "_meta": {
+   "title": "IN_IPA_2"
+  }
+ },
+ "18": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "17",
+    0
+   ],
+   "seed": 0,
+   "steps": 28,
+   "cfg": 6.0,
+   "sampler_name": "euler_ancestral",
+   "scheduler": "normal",
+   "positive": [
+    "4",
+    0
+   ],
+   "negative": [
+    "5",
+    0
+   ],
+   "latent_image": [
+    "12",
+    0
+   ],
+   "denoise": 0.8
+  },
+  "_meta": {
+   "title": "IN_SEED"
+  }
+ },
+ "19": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "18",
+    0
+   ],
+   "vae": [
+    "1",
+    2
+   ]
+  }
+ },
+ "20": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "19",
+    0
+   ],
+   "filename_prefix": "mazer/fotograma"
+  },
+  "_meta": {
+   "title": "OUT"
+  }
+ }
+}

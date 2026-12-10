@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mazer"
+version = "0.1.0"
+description = "Pipeline local para generar el piloto animado: personajes y escenarios estables, voces y efectos"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6"]
+
+[project.optional-dependencies]
+# Voces con Qwen3-TTS (VoiceDesign + clonación). Ver README.
+voces = ["qwen-tts", "soundfile", "torch"]
+# Alternativa de voces: Chatterbox multilingüe.
+chatterbox = ["chatterbox-tts", "torchaudio"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mazer = "mazer.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mazer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+config.yaml
+
+# Todo lo generado se queda en tu PC (pesa mucho y se puede rehacer).
+proyecto/*/salida/
+proyecto/*/voces/casting/
+proyecto/*/voces/lineas/
+proyecto/*/musica/
+
+# Las referencias oficiales (refs/, elegidos/, voces/<id>.wav) sí se pueden
+# subir si quieres guardarlas en el repo: son lo que fija la consistencia.
